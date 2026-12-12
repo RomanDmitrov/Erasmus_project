@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScamSpot</title>
+  <meta name="description" content="ScamSpot: ready-to-use anti-phishing drills for hotels, cafés and small teams. An Erasmus+ youth exchange pitch.">
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#cbd5e1; --accent:#22d3ee; --ok:#4ade80; --bad:#f87171; }
+    * { box-sizing:border-box; margin:0; }
+    body { background:var(--bg); color:var(--text); font:20px/1.45 system-ui, sans-serif; }
+    nav { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 16px; background:var(--bg); border-bottom:1px solid var(--card); z-index:2; }
+    nav strong { font-size:1.2rem; }
+    section { min-height:100vh; padding:56px 16px; max-width:820px; margin:0 auto; display:flex; flex-direction:column; justify-content:center; gap:20px; }
+    .num { color:var(--accent); font-size:.9rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { font-size:clamp(3rem, 14vw, 6rem); line-height:1; font-weight:900; }
+    h2 { font-size:clamp(2rem, 8vw, 3.4rem); line-height:1.1; font-weight:900; }
+    .lead { font-size:clamp(1.3rem, 5vw, 1.9rem); font-weight:700; color:var(--text); }
+    p, li { color:var(--muted); font-weight:600; }
+    ul, ol { padding-left:28px; display:grid; gap:12px; font-size:1.15rem; }
+    li strong { color:var(--text); }
+    .card { background:var(--card); border-radius:16px; padding:20px; }
+    .stat { font-size:clamp(5rem, 28vw, 10rem); line-height:1; font-weight:900; color:var(--bad); }
+    .src { font-size:.8rem; font-weight:400; }
+    .src a { color:var(--accent); }
+    .est { font-size:.85rem; font-style:italic; font-weight:400; }
+    .tag { align-self:flex-start; background:var(--bad); color:var(--bg); font-size:.75rem; font-weight:800; padding:2px 10px; border-radius:99px; text-transform:uppercase; }
+    .bar { display:grid; gap:6px; margin-top:14px; font-size:1rem; font-weight:700; }
+    .track { background:var(--bg); border-radius:99px; height:18px; }
+    .fill { height:100%; border-radius:99px; }
+    .prices { display:grid; gap:16px; }
+    .price { font-size:3rem; font-weight:900; color:var(--text); }
+    .best { outline:3px solid var(--accent); }
+    table { width:100%; border-collapse:collapse; font-size:1.05rem; font-weight:600; }
+    td { padding:10px 0; border-bottom:1px solid var(--bg); color:var(--muted); }
+    td:last-child { text-align:right; color:var(--text); white-space:nowrap; padding-left:12px; }
+    button { font:inherit; font-weight:800; padding:16px 24px; border:0; border-radius:12px; cursor:pointer; color:var(--bg); }
+    .btns button { flex:1 1 140px; min-height:64px; font-size:1.25rem; }
+    [hidden] { display:none !important; }
+    #sender { color:var(--accent); font-weight:800; font-size:1rem; margin-bottom:8px; }
+    .cta { background:var(--accent); font-size:1.3rem; align-self:stretch; }
+    nav .cta { font-size:1rem; padding:8px 16px; flex:none; }
+    #notice { position:fixed; left:16px; right:16px; bottom:16px; background:var(--text); color:var(--bg); font-weight:800; font-size:1.2rem; text-align:center; padding:18px; border-radius:12px; z-index:3; }
+    .btns { display:flex; flex-wrap:wrap; gap:12px; }
+    #real { background:var(--ok); } #scam { background:var(--bad); } #next { background:var(--accent); min-height:64px; font-size:1.25rem; }
+    #play { background:var(--accent); } #demo { background:var(--text); }
+    #msg { white-space:pre-line; font-size:1.2rem; font-weight:700; color:var(--text); }
+    #feedback.ok { color:var(--ok); } #feedback.bad { color:var(--bad); }
+    @media (min-width:768px) {
+      section { padding:72px 24px; }
+      .cta { align-self:flex-start; }
+      .prices { grid-template-columns:repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <nav><strong>ScamSpot</strong><button class="cta book">Book a drill</button></nav>
+
+  <section id="hero">
+    <span class="num">1 · ScamSpot</span>
+    <h1>ScamSpot</h1>
+    <p class="lead">Train your team to spot scams in 10 minutes. No IT department needed.</p>
+    <button class="cta book">Book a drill</button>
+  </section>
+
+  <section id="problem">
+    <span class="num">2 · The problem</span>
+    <div class="stat">60%</div>
+    <h2>of observed cyber intrusions in the EU started with phishing.</h2>
+    <p>Hotels, cafés and small teams get fake bookings, invoices and "urgent" messages every week, often with no IT person to ask.</p>
+    <p class="src">Source: <a href="https://www.enisa.europa.eu/news/etl-2025-eu-consistently-targeted-by-diverse-yet-convergent-threat-groups" target="_blank" rel="noopener">ENISA Threat Landscape 2025</a> (incidents from July 2024 to June 2025).</p>
+  </section>
+
+  <section id="product">
+    <span class="num">3 · Meet ScamSpot</span>
+    <h2>Ready-to-use phishing drills</h2>
+    <ul>
+      <li><strong>A safe fake scam</strong> sent to your team</li>
+      <li><strong>A 10-minute debrief</strong> with simple slides</li>
+      <li><strong>A team report</strong> that shows progress</li>
+    </ul>
+    <div class="card" aria-label="Mockup of the ScamSpot team report, sample data">
+      <span class="tag">Sample data</span>
+      <p style="color:var(--text); margin-top:10px">Team report · Hotel front desk</p>
+      <div class="bar">Clicked the link: 40% → 10%
+        <div class="track"><div class="fill" style="width:10%; background:var(--bad)"></div></div>
+      </div>
+      <div class="bar">Reported the scam: 20% → 70%
+        <div class="track"><div class="fill" style="width:70%; background:var(--ok)"></div></div>
+      </div>
+      <div class="bar">Drills completed: 3 of 3
+        <div class="track"><div class="fill" style="width:100%; background:var(--accent)"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <span class="num">4 · How it works</span>
+    <h2>4 simple steps</h2>
+    <ol>
+      <li><strong>Consent:</strong> the manager signs a written consent form.</li>
+      <li><strong>Drill:</strong> we send one harmless fake scam.</li>
+      <li><strong>Debrief:</strong> 10 minutes on what gave it away.</li>
+      <li><strong>Report:</strong> team results only, no shaming.</li>
+    </ol>
+    <p class="lead">We never ask for or collect passwords.</p>
+  </section>
+
+  <section id="game">
+    <span class="num">5 · Live demo</span>
+    <h2>Real or scam?</h2>
+    <p id="progress" class="lead"></p>
+    <div class="card"><p id="sender"></p><p id="msg"></p></div>
+    <div class="btns" id="answers" hidden>
+      <button id="real">Real</button>
+      <button id="scam">Scam</button>
+    </div>
+    <p id="feedback" aria-live="polite"></p>
+    <button id="next" hidden>Next</button>
+    <div class="btns" id="starts">
+      <button id="play">Play 20 questions</button>
+      <button id="demo">Quick demo: 5 questions</button>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <span class="num">6 · Pricing</span>
+    <h2>Simple prices</h2>
+    <div class="prices">
+      <div class="card"><p>Single drill</p><div class="price">€49</div><p>Try it once</p></div>
+      <div class="card best"><p>3-drill pack</p><div class="price">€129</div><p>Save €18</p></div>
+      <div class="card"><p>Monthly</p><div class="price">€29</div><p>1 drill per month</p></div>
+    </div>
+    <p class="est">Estimated prices for this prototype, not a final offer.</p>
+  </section>
+
+  <section id="budget">
+    <span class="num">7 · Our €1,000</span>
+    <h2>What we do with €1,000</h2>
+    <div class="card">
+      <table>
+        <tr><td>Drill templates and debrief slides</td><td>€300</td></tr>
+        <tr><td>Marketing to hotels and cafés</td><td>€350</td></tr>
+        <tr><td>Legal check of the consent form</td><td>€150</td></tr>
+        <tr><td>Website and domain</td><td>€100</td></tr>
+        <tr><td>Reserve</td><td>€100</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>€1,000</strong></td></tr>
+      </table>
+    </div>
+    <p class="est">All figures are estimates. To earn back €1,000 we need about 21 single drills, 8 packs or 35 monthly payments.</p>
+  </section>
+
+  <section id="why">
+    <span class="num">8 · Why now</span>
+    <h2>Scams are getting smarter. Your team can too.</h2>
+    <ul>
+      <li><strong>AI</strong> makes fake messages look real.</li>
+      <li><strong>10 minutes</strong> fit into any shift.</li>
+      <li><strong>€49</strong> to start, no IT needed.</li>
+    </ul>
+    <button class="cta book">Book a drill</button>
+  </section>
+
+  <div id="notice" role="status" hidden>This is a prototype, ask our team!</div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    let timer;
+    document.querySelectorAll(".book").forEach(b => b.onclick = () => {
+      $("notice").hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => $("notice").hidden = true, 3000);
+    });
+
+    // All brands are fictional and all domains end in .example (reserved, never real).
+    const scam = (sender, message, explanation) => ({ sender, message, isScam: true, explanation });
+    const real = (sender, message, explanation) => ({ sender, message, isScam: false, explanation });
+
+    const QUESTIONS = [
+      // ---- 50 scams ----
+      scam("Email · NorthBank <alerts@northbank-secure.example>", "Unusual login! Confirm your card number and PIN within 1 hour.", "A bank never asks for your PIN, and the address is not northbank.example."),
+      scam("Email · CloudMail <admin@cloudmail-support.example>", "Your mailbox is full. Log in at cloudmail-storage.example to keep your emails.", "The login link goes to a lookalike site, not cloudmail.example."),
+      scam("Email · Streamly <billing@streamly-billing.example>", "Payment failed. Update your card in 24 hours or lose your account.", "The deadline creates panic and the sender is not streamly.example."),
+      scam("Email · IT Helpdesk <it-desk@staff-portal.example>", "We are upgrading email. Reply with your username and password.", "No real IT team asks for your password by email."),
+      scam("Email · Bookly Partners <partners@bookly-hotels.example>", "A guest complained about your hotel. Open the attached file complaint.zip.", "An unexpected .zip file from a lookalike domain can hide malware."),
+      scam("Email · maria.travel@mailbox.example", "I paid €400 too much for my room by mistake. Please refund it to my new bank account.", "Refunding an 'overpayment' to a new account is a classic hotel scam."),
+      scam("Email · City Tax Office <refund@tax-refund-online.example>", "Good news! You get a €312 tax refund. Enter your bank details to receive it.", "Tax offices do not ask for bank details through email links."),
+      scam("Email · ShopNest <orders@shopnest.example.order-help.example>", "Your order #4471 was cancelled. Click here to see why.", "The real domain is the last part, order-help.example, not shopnest.example."),
+      scam("Email · PayWave Security <paywave.security@freemail.example>", "Your account is limited. Send a photo of your ID card to unlock it.", "A real company does not write from a free email address."),
+      scam("Email · Office Supplies Ltd <invoices@officesupplies.example>", "Invoice overdue! Pay €890 today. Note: we have a NEW bank account.", "A sudden 'new bank account' plus urgency is the main sign of invoice fraud."),
+      scam("Email · Euro Prize <winner@euro-prize.example>", "You won €50,000! Pay a €25 fee to get your prize.", "You can't win a lottery you never entered, and real prizes have no fee."),
+      scam("Email · DocShare <share@docshare-files.example>", "Anna shared 'Salaries 2026.pdf' with you. Sign in with your email password to view it.", "It uses curiosity to get your email password on another site."),
+      scam("Email · Domain Services <renew@domain-renewals.example>", "Your website domain expires TODAY. Pay €79 now to keep it.", "An unknown company and a same-day deadline are meant to rush you."),
+      scam("Email · HR Team <hr@company-benefits.example>", "Salary update for 2026! Log in to confirm your bank details.", "Your HR team writes from your company domain, not an outside one."),
+      scam("SMS · ParcelGo", "Your parcel is on hold. Pay a €1.99 fee: parcelgo-fee.example", "A surprise small fee and a lookalike link are a classic parcel scam."),
+      scam("SMS · +44 7700 900123", "NorthBank: a new device was added to your account. Not you? Call 0800 000 0000 now.", "A bank alert from a normal mobile number pushes you to call the scammers' number."),
+      scam("WhatsApp · +44 7700 900321", "Hi Mum, I broke my phone, this is my new number. Can you send €200 today?", "A 'new number' plus a money request means you should call your child's old number first."),
+      scam("SMS · TollRoads", "Unpaid toll: €4.50. Pay today to avoid a €50 fine: tollpay-eu.example", "A tiny debt with a big fine threat is a common SMS trick."),
+      scam("SMS · Streamly", "Your FREE year of Streamly is ready! Claim it: streamly-gift.example", "Free gifts behind a lookalike link usually steal your login or card."),
+      scam("SMS · Info", "Your account will be closed today. Verify now: bit-link.example/x7Q", "It doesn't say which account and hides the site behind a short link."),
+      scam("SMS · ParcelGo", "We missed you. Pick a new time and enter your card to confirm: pgo-redeliver.example", "Re-delivery is free, so a card request on a strange site is a scam."),
+      scam("SMS · Telio Rewards", "2,000 bonus points expire TODAY! Redeem now: points-store.example", "Expiring points and an unknown shop link create false urgency."),
+      scam("WhatsApp · +44 7700 900555", "Hi! I'm a recruiter. Earn €300 a day just liking videos. Interested?", "Easy money for simple online tasks is a well-known job scam."),
+      scam("WhatsApp · +44 7700 900777", "Hi, it's Tom, your manager. New number. Are you free? I need a quick favour.", "A boss on an unknown number asking for a 'favour' is the fake boss scam."),
+      scam("WhatsApp · Lisa (friend)", "Please vote for my niece! Just send me the 6-digit code you get by SMS.", "That code lets someone take over your WhatsApp, even when a friend's hacked account asks."),
+      scam("WhatsApp · +44 7700 900888", "Invest €250 in crypto, get €2,500 in one week. Guaranteed!", "Guaranteed huge returns do not exist."),
+      scam("WhatsApp · +44 7700 900999", "Hello Anna? Oh, wrong number, sorry! Anyway, nice to meet you :)", "Friendly 'wrong number' chats often start romance or investment scams."),
+      scam("Email · Director <director.office@freemail.example>", "I'm in a meeting. Buy 4 gift cards (€100 each) and send me the codes. Keep it quiet.", "Gift cards, secrecy and a free email address are the signs of CEO fraud."),
+      scam("Email · Sara Klein, CEO <sara.klein@company-ceo.example>", "Pay this supplier €9,400 today. Don't call me, I'm travelling.", "'Don't call me' stops you from checking, and the domain is not your company's."),
+      scam("SMS · +44 7700 900222", "It's your manager. Locked out and my phone is dying, send me the office alarm code!", "Pressure from an unknown number for a security code means you should call your manager first."),
+      scam("Email · Hotel Owner <owner.hotel@freemail.example>", "Send me today's guest list with passport numbers by email.", "Guest passport data requested from a personal address is a data theft attempt."),
+      scam("Email · ParcelGo <noreply@parcelgo-tracking.example>", "Customs: your package needs a €3 fee. Pay by card here.", "You ordered nothing, and the fee page is on a lookalike domain."),
+      scam("Voicemail · NorthBank Fraud Team", "Your money is at risk. Move it to a safe account today. Call us back.", "Banks never ask you to move money to a 'safe account'."),
+      scam("SMS · NorthBank", "Your card is blocked. Reply with the code we just sent you to unblock it.", "Codes are only for you, and a bank never asks you to send them back."),
+      scam("Email · NorthBank <support@n0rthbank.example>", "Your new statement is ready. Log in here to see it.", "The domain uses a zero: n0rthbank, not northbank."),
+      scam("Sticker on a parking meter", "New app! Scan the QR code to pay for parking: parkfast-pay.example", "Scammers put fake QR stickers over real ones on parking meters."),
+      scam("Letter in your mailbox", "ParcelGo: delivery failed. Scan the QR code to reschedule and pay €2.", "A QR code plus a fee in a letter you didn't expect is a trap."),
+      scam("Email · CloudMail <security@cloudmail-mfa.example>", "Scan this QR code with your phone to keep two-factor login active.", "QR codes in emails hide fake login pages from spam filters."),
+      scam("Flyer on a café table", "Free Wi-Fi! Scan the QR code and log in with your email password.", "Wi-Fi never needs your email password."),
+      scam("Email · TalentHunt <jobs@talenthunt-hiring.example>", "You're hired! No interview needed. Send €60 for your training kit.", "Real employers don't hire without an interview or ask you to pay."),
+      scam("SMS · +44 7700 900444", "Part-time job: €500 a week from home, no experience. Reply YES to start.", "High pay for no experience from a stranger is a job scam."),
+      scam("Email · ShopCheck <jobs@mystery-shop.example>", "Mystery shopper job: we send you a cheque, you buy gift cards and keep €200.", "The cheque bounces after you have already paid for the gift cards."),
+      scam("Email · Streamly <security@streamly-account.example>", "Someone logged in from Brazil! Enter your password here to secure your account.", "A scary alert with a password box on a lookalike domain is phishing."),
+      scam("SMS · SocialHub", "Your account will be deleted for copyright breach. Appeal here: socialhub-appeal.example", "A threat to delete your account pushes you to a fake login page."),
+      scam("Pop-up in your browser", "VIRUS FOUND! Call TechSafe support now: 0800 000 1234. Do not turn off your PC.", "Real virus warnings never ask you to call a phone number."),
+      scam("Email · Help Now <donate@flood-help.example>", "Help flood victims today! Donate by sending gift card codes.", "Real charities never ask for gift cards."),
+      scam("Email · Bookly <reservations@bookly.example.secure-pay.example>", "Guest payment failed. Re-enter your hotel's card details within 12 hours.", "The real domain is secure-pay.example, and the deadline is meant to rush you."),
+      scam("SMS · Buyer for your sofa", "I paid via SafeTrade. Click to receive the money: safetrade-receive.example", "You never need to click a link or enter card details to receive money."),
+      scam("Email · Energy Co <refund@energy-rebate.example>", "You overpaid €87. Claim your refund with your card details.", "Refunds go back automatically, so a card form on an unknown domain is phishing."),
+      scam("Email · CloudMail <no-reply@cloudmail.example.account-check.example>", "Your password expires today. Keep the same password here.", "The real domain is account-check.example, and 'keep your password' links are a classic trick."),
+
+      // ---- 50 real ----
+      real("Email · NorthBank <alerts@northbank.example>", "You paid €42.10 at Café Lume. Not you? Open the NorthBank app.", "Correct domain, no link, and it sends you to the app you already have."),
+      real("SMS · NorthBank", "(You are logging in right now.) Your code is 482913. Never share it with anyone.", "You asked for this code, and the message warns you not to share it."),
+      real("SMS · ParcelGo", "Parcel 7781 arrives today, 14:00–16:00. Track it in the ParcelGo app.", "No link and no fee, just information."),
+      real("Email · CloudMail <no-reply@cloudmail.example>", "New sign-in on Windows in Vienna. If this was you, do nothing. If not, open Settings > Security.", "Real domain, and it tells you to open settings yourself instead of clicking a link."),
+      real("Email · Streamly <info@streamly.example>", "Your plan goes from €9.99 to €10.99 next month. You can cancel anytime in your account.", "Real domain, no deadline and no link to click."),
+      real("Email · Anna <anna@cafelume.example>", "Shift swap approved: you work Saturday, Leo works Sunday.", "A normal work update from your company domain with nothing to click or pay."),
+      real("Email · ShopNest <orders@shopnest.example>", "(You ordered shoes yesterday.) Order #4471 has shipped. Track it: shopnest.example/track/4471", "The link matches the real sender domain and an order you placed."),
+      real("WhatsApp · Mum (saved contact)", "Don't forget Grandma's birthday on Sunday! Bring the cake 🎂", "A saved contact with a normal message and no request for money or codes."),
+      real("Email · Leo (IT) <leo@hotelaurora.example>", "Reminder: the guest Wi-Fi password changes on Monday. The new one is on the reception board.", "It shares information but asks you for nothing."),
+      real("Email · Bookly <partners@bookly.example>", "New booking: 2 nights, 14–16 March, double room. See details in your Bookly extranet.", "Real domain, no link or attachment, and you check it in your usual account."),
+      real("SMS · Smile Clinic", "Reminder: dentist appointment tomorrow at 10:30. Reply C to cancel.", "An expected reminder that asks for no data or payment."),
+      real("Email · Sara Klein <sara.klein@cafelume.example>", "Can you send me the slides from yesterday's meeting? Thanks!", "A normal request from your company domain with no money or secrecy."),
+      real("Email · HR <hr@cafelume.example>", "Your March payslip is in the staff portal. Log in the usual way.", "Company domain and no link, so you use the portal you already know."),
+      real("QR code on the printed café menu", "Opens cafelume.example/menu", "It is printed by the café, not a sticker, and opens the café's own domain."),
+      real("QR code on your ParcelGo receipt", "Opens parcelgo.example/track", "It came on a receipt you got in person and opens the real domain."),
+      real("Email · SocialHub <security@socialhub.example>", "(You just changed your password.) Your password was changed. Didn't do this? Visit socialhub.example/help.", "You did change it, and the help link uses the real domain."),
+      real("Email · Café Lume <jobs@cafelume.example>", "Thanks for applying! Can you come for an interview on Tuesday at 11:00?", "You applied, there is a real interview, and they ask for no money."),
+      real("Email · Hotel Aurora <hr@hotelaurora.example>", "(You applied last week.) We'd like to invite you to a video interview. Please choose a time.", "A normal hiring step from the hotel's own domain with no fee."),
+      real("Letter · NorthBank", "Your new card arrives next week. Activate it in the NorthBank app.", "No QR code or link, and it sends you to the official app."),
+      real("Email · ParcelGo <noreply@parcelgo.example>", "(You asked to return a jacket.) Your return label is attached. Drop the parcel at any ParcelGo point.", "You asked for this label, and it comes from the real domain."),
+      real("NorthBank app notification", "Did you just try to pay €650 at TechMart? Tap Yes or No.", "It appears inside the official app, not in a text with a link."),
+      real("SMS · Telio", "Your bill of €19.90 is ready. Pay in the Telio app or by your usual direct debit.", "No link and no threat, just your normal ways to pay."),
+      real("Email · City Library <info@citylibrary.example>", "'Python Basics' is due on Friday. You can renew it in your library account.", "A useful reminder with no link, threat or fee."),
+      real("WhatsApp group · Team Café", "Leo: Who can bring extra milk tomorrow morning?", "A normal team chat with no link, money or codes."),
+      real("Email · Streamly <info@streamly.example>", "Receipt: €10.99 paid on 3 May with card ending 4421.", "A plain receipt from the real domain that asks you to do nothing."),
+      real("SMS · Tom (manager, saved contact)", "Running 10 min late, please open the café for me. Keys are where they always are.", "A saved contact asking a normal favour with no money or secrets."),
+      real("Email · Youth Summit <tickets@youthsummit.example>", "(You registered last week.) Your ticket is attached as a PDF. Show it at the entrance.", "You expected this ticket, and it asks for no data."),
+      real("SMS · CloudMail", "(You are signing in on a new laptop.) Code: 771204. Didn't ask for it? Ignore this message.", "You requested the code, and it tells you to ignore it if you didn't."),
+      real("Email · PayWave <service@paywave.example>", "You received €25.00 from Leo M.: 'Pizza money'. Open the PayWave app to see it.", "Real domain, money coming in, and no link or card form."),
+      real("Email · Hotel Aurora <reservations@hotelaurora.example>", "(You booked a room.) Booking confirmed: 1 night, 12 June. You pay at the hotel.", "It matches your booking and asks for no payment now."),
+      real("SMS · RideNow", "(You just booked a taxi.) Marco is arriving in a grey car, plate AB 123 CD.", "It matches what you just did and asks for nothing."),
+      real("Email · Office Supplies Ltd <invoices@officesupplies.example>", "Invoice #208 for €145 attached. Bank details unchanged, as always. Thank you!", "A regular supplier, a normal amount and no change of bank details."),
+      real("Email · SocialHub <no-reply@socialhub.example>", "Leo tagged you in a photo. See it in the SocialHub app.", "Real domain, and it sends you to the app instead of a login link."),
+      real("QR code on a printed city parking sign", "Opens cityparking.example/pay", "It is printed on the official sign, not a sticker, and opens the city's domain."),
+      real("Email · University <exams@uni.example>", "Exam results are in the student portal. We will never ask for your password by email.", "Real domain, no link, and it even warns you about phishing."),
+      real("Email · NorthBank <news@northbank.example>", "Safety tip: we will never ask for your PIN or tell you to move money to a 'safe account'.", "It gives advice and asks you for nothing."),
+      real("Email · Leo (IT) <leo@hotelaurora.example>", "Please restart your PC tonight for updates. No need to reply.", "A normal IT request with no link, file or password."),
+      real("WhatsApp · Lisa (friend)", "Photos from Saturday! 😄 [3 photos]", "A friend sharing photos, with no link, code or money request."),
+      real("SMS · FitZone", "The gym is closed on Monday for repairs. See you Tuesday!", "Just information, with no link or payment."),
+      real("Email · Bookly <partners@bookly.example>", "Your monthly commission invoice is in your Bookly extranet. Pay as usual.", "Real domain, no link, and your usual way to pay."),
+      real("SMS · ParcelGo", "Delivered to your neighbour at No. 12. Photo in the ParcelGo app.", "Useful information with no link and no fee."),
+      real("Email · Hotel Aurora <careers@hotelaurora.example>", "Thank you for applying. Sadly, we chose another candidate.", "A rejection asks you for nothing, so there is no trap."),
+      real("Email · Streamly <security@streamly.example>", "New device signed in: Living room TV. Not you? Change your password in the app.", "Real domain, and it sends you to the app, not to a link."),
+      real("Email · Maria Lopez <maria@travelagency.example>", "Hi, can we book 3 rooms for 5–7 July? Please send us a price.", "A normal booking question with no link, file or money request."),
+      real("SMS · NorthBank", "Money in: €1,850 from Café Lume Ltd.", "Information about money coming in, with nothing to click."),
+      real("Email · Energy Co <billing@energyco.example>", "Your meter reading is due this week. Submit it in your Energy Co account.", "Real domain, no link, and a normal task in your own account."),
+      real("WhatsApp · Tom (manager, saved contact)", "Great job with the guests today 👍", "A saved contact sending praise, with no request."),
+      real("ShopNest app", "Show this QR code at the pickup counter to collect order #5520.", "The QR code is inside the official app, for an order you placed."),
+      real("Email · CloudMail <no-reply@cloudmail.example>", "Your storage is 80% full. Delete old files or upgrade in Settings.", "Real domain, no link and no deadline."),
+      real("SMS · City Pharmacy", "Your prescription is ready for pickup.", "A short notice that asks you for nothing.")
+    ];
+
+    // Fisher-Yates shuffle: returns a new array in random order.
+    function shuffle(list) {
+      const a = [...list];
+      for (let k = a.length - 1; k > 0; k--) {
+        const j = Math.floor(Math.random() * (k + 1));
+        [a[k], a[j]] = [a[j], a[k]];
+      }
+      return a;
+    }
+
+    // n questions without repeats, 40–60% scams (20 → 8–12, 5 → 2–3).
+    function pickSet(n) {
+      const min = Math.round(n * 0.4), max = Math.round(n * 0.6);
+      const scams = min + Math.floor(Math.random() * (max - min + 1));
+      const s = shuffle(QUESTIONS.filter(q => q.isScam)).slice(0, scams);
+      const r = shuffle(QUESTIONS.filter(q => !q.isScam)).slice(0, n - scams);
+      return shuffle([...s, ...r]);
+    }
+
+    let set = [], i = 0, score = 0;
+
+    function start(n) {
+      set = pickSet(n);
+      i = 0;
+      score = 0;
+      $("starts").hidden = true;
+      $("answers").hidden = false;
+      show();
+    }
+
+    function show() {
+      const q = set[i];
+      $("progress").textContent = `${i + 1} / ${set.length} · Score: ${score}`;
+      $("sender").textContent = q.sender;
+      $("msg").textContent = q.message;
+      $("feedback").textContent = "";
+      $("feedback").className = "";
+      $("real").disabled = $("scam").disabled = false;
+      $("next").hidden = true;
+    }
+
+    function answer(saidScam) {
+      const q = set[i];
+      const right = saidScam === q.isScam;
+      if (right) score++;
+      $("progress").textContent = `${i + 1} / ${set.length} · Score: ${score}`;
+      $("feedback").textContent = (right ? "Correct! " : "Not quite. ") + (q.isScam ? "Scam: " : "Real: ") + q.explanation;
+      $("feedback").className = right ? "ok" : "bad";
+      $("real").disabled = $("scam").disabled = true;
+      $("next").textContent = i < set.length - 1 ? "Next" : "See result";
+      $("next").hidden = false;
+    }
+
+    function next() {
+      i++;
+      if (i < set.length) return show();
+      $("answers").hidden = true;
+      $("next").hidden = true;
+      $("progress").textContent = "Game over";
+      $("sender").textContent = `Your score: ${score} / ${set.length}`;
+      $("msg").textContent = "Imagine your whole team doing this. That's ScamSpot.";
+      $("feedback").textContent = "";
+      $("play").textContent = "Play again";
+      $("starts").hidden = false;
+    }
+
+    $("real").onclick = () => answer(false);
+    $("scam").onclick = () => answer(true);
+    $("next").onclick = next;
+    $("play").onclick = () => start(20);
+    $("demo").onclick = () => start(5);
+    $("sender").textContent = "100 messages · 20 per game";
+    $("msg").textContent = "Can you tell a real message from a scam?";
+  </script>
+</body>
+</html>
